@@ -399,7 +399,7 @@
                     rgba: C.border
                 Line:
                     points: self.x, self.top, self.right, self.top
-            BoxLayout:
+            NavBar:
                 pos_hint: {"x": 0, "y": 0}
                 size_hint: 1, 1
                 opacity: 1 if app.module == "pv" else 0
@@ -417,7 +417,7 @@
                     icon: I.cog
                     text: "AJUSTES"
                     screen: "settings"
-            BoxLayout:
+            NavBar:
                 pos_hint: {"x": 0, "y": 0}
                 size_hint: 1, 1
                 opacity: 1 if app.module == "cart" else 0

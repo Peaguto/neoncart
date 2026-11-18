@@ -83,6 +83,34 @@ PV_FILTERS = [("TODAS", ""), ("AGUARDANDO", pv.WAITING), ("DEVOLVIDAS", pv.RETUR
 
 
 # --- widgets básicos -----------------------------------------------------
+class PassThroughWhenHidden:
+    """No Kivy, um widget desativado continua "engolindo" os toques sobre ele,
+    mesmo invisível. Este mixin deixa o toque passar para o que está embaixo
+    quando o widget está desativado ou transparente."""
+
+    def _hidden(self):
+        return self.disabled or self.opacity == 0
+
+    def on_touch_down(self, touch):
+        if self._hidden():
+            return False
+        return super().on_touch_down(touch)
+
+    def on_touch_move(self, touch):
+        if self._hidden():
+            return False
+        return super().on_touch_move(touch)
+
+    def on_touch_up(self, touch):
+        if self._hidden():
+            return False
+        return super().on_touch_up(touch)
+
+
+class NavBar(PassThroughWhenHidden, BoxLayout):
+    """Barra de botões de um módulo (as duas ficam sobrepostas)."""
+
+
 class IconLabel(Label):
     icon = StringProperty("")
 
@@ -329,7 +357,7 @@ class DuplicateAlert(BoxLayout):
     code = StringProperty("")
 
 
-class Snackbar(BoxLayout):
+class Snackbar(PassThroughWhenHidden, BoxLayout):
     message = StringProperty("")
     action_text = StringProperty("")
     action_cb = ObjectProperty(None, allownone=True)
